@@ -1,0 +1,515 @@
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fredoka:wght@400;600&display=swap');
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    background-color: #0a1128;
+    font-family: "Fredoka", Arial, sans-serif;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    max-width: 31.25rem;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: none;
+    background-image: url("img/huegel.svg"), linear-gradient(to bottom, #13234a 0%, #2c4680 50%, #6f8fc4 100%);
+    background-position: bottom;
+    background-size: 100% 8.75rem, auto;
+    background-repeat: no-repeat;
+}
+
+#schnee {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.flocke {
+    position: absolute;
+    top: -0.625rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0.8;
+    background-image: url("img/flocke.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: schneien linear infinite;
+}
+
+@keyframes schneien {
+    0% {
+        transform: translate(0, -2vh);
+    }
+    50% {
+        transform: translate(1vw, 50vh);
+    }
+    100% {
+        transform: translate(-0.5vw, 105vh);
+    }
+}
+
+#header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 15;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.625rem 0.75rem;
+}
+
+#punkte, #leben {
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 6.125rem;
+    height: 2.5rem;
+    padding: 0 0.625rem;
+    border: 0.125rem solid #f5c04a;
+    background-color: rgba(125, 31, 22, 0.85);
+    color: #fff4e0;
+    font-size: 1.375rem;
+    font-weight: 600;
+}
+
+.header-icon {
+    width: 1.875rem;
+    height: 1.875rem;
+    margin-right: 0.375rem;
+    background-image: url("img/lebkuchen.svg");
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+#punkte,
+#leben,
+#musik-button,
+#checkliste {
+    display: none;
+}
+
+#game.laeuft #punkte,
+#game.laeuft #leben,
+#game.laeuft #musik-button {
+    display: flex;
+}
+
+#game.laeuft #checkliste {
+    display: grid;
+}
+
+#musik-button {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 3rem;
+    height: 3rem;
+    border: 0.125rem solid #f5c04a;
+    background-color: rgba(125, 31, 22, 0.85);
+    background-image: url("img/ton-an.svg");
+    background-position: center;
+    background-size: 1.875rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.kugel {
+    width: 1.875rem;
+    height: 1.875rem;
+    background-image: url("img/kugel.svg");
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: opacity 0.3s;
+}
+
+@keyframes kaputt {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.5) rotate(-20deg);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+#checkliste {
+    position: absolute;
+    top: 4rem;
+    left: 0.625rem;
+    right: 0.625rem;
+    z-index: 15;
+    margin: 0;
+    padding: 0.375rem;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 0.25rem;
+    border: 0.125rem solid #f5c04a;
+    background-color: rgba(255, 244, 224, 0.92);
+}
+
+#checkliste li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #6b3a17;
+    font-size: 0.75rem;
+    line-height: 1.15;
+}
+
+#checkliste .icon-mehl,
+#checkliste .icon-zucker,
+#checkliste .icon-ei,
+#checkliste .icon-honig,
+#checkliste .icon-zimt {
+    width: 2.125rem;
+    height: 2.125rem;
+}
+
+#checkliste .anzahl {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+#checkliste .hakerl {
+    position: absolute;
+    top: -0.25rem;
+    left: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-left: -1.25rem;
+    background-image: url("img/hakerl.svg");
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: scale(0);
+}
+
+#checkliste li.fertig .hakerl {
+    animation: hakerlRein 0.5s forwards;
+}
+
+#checkliste li.fertig .icon-mehl,
+#checkliste li.fertig .icon-zucker,
+#checkliste li.fertig .icon-ei,
+#checkliste li.fertig .icon-honig,
+#checkliste li.fertig .icon-zimt {
+    opacity: 0.45;
+}
+
+@keyframes hakerlRein {
+    0% {
+        transform: scale(0) rotate(-40deg);
+    }
+    70% {
+        transform: scale(1.3) rotate(10deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+#player {
+    position: absolute;
+    width: 6.25rem;
+    height: 4.1875rem;
+    bottom: 1.5rem;
+    left: 50%;
+    margin-left: -3.125rem;
+    z-index: 4;
+    background-image: url("img/schuessel.svg");
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+#player.schild {
+    filter: drop-shadow(0 0 0.375rem #7ee0a8) drop-shadow(0 0 0.75rem #7ee0a8);
+}
+
+#player.fangen {
+    animation: wippen 0.3s;
+}
+
+@keyframes wippen {
+    0% {
+        transform: scale(1, 1);
+    }
+    40% {
+        transform: scale(1.15, 0.85);
+    }
+    100% {
+        transform: scale(1, 1);
+    }
+}
+
+.item {
+    position: absolute;
+    width: 3.125rem;
+    height: 3.125rem;
+    z-index: 3;
+    animation: drehen 3s linear infinite;
+}
+
+.item.links {
+    animation-direction: reverse;
+}
+
+@keyframes drehen {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.icon-ei,
+.icon-mehl,
+.icon-zucker,
+.icon-zimt,
+.icon-honig,
+.icon-kohle,
+.icon-fisch,
+.icon-socke,
+.icon-gurke,
+.icon-stern,
+.icon-handschuh {
+    display: block;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.icon-ei {
+    background-image: url("img/ei.svg");
+}
+
+.icon-mehl {
+    background-image: url("img/mehl.svg");
+}
+
+.icon-zucker {
+    background-image: url("img/zucker.svg");
+}
+
+.icon-zimt {
+    background-image: url("img/zimt.svg");
+}
+
+.icon-honig {
+    background-image: url("img/honig.svg");
+}
+
+.icon-kohle {
+    background-image: url("img/kohle.svg");
+}
+
+.icon-fisch {
+    background-image: url("img/fisch.svg");
+}
+
+.icon-socke {
+    background-image: url("img/socke.svg");
+}
+
+.icon-gurke {
+    background-image: url("img/gurke.svg");
+}
+
+.icon-stern {
+    background-image: url("img/stern.svg");
+}
+
+.icon-handschuh {
+    background-image: url("img/handschuh.svg");
+}
+
+.popup {
+    position: absolute;
+    z-index: 6;
+    font-size: 1.625rem;
+    font-weight: 600;
+    color: #f5c04a;
+    text-shadow: 0 0.125rem 0 #7d1f16, 0 0 0.5rem rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    animation: hochschweben 0.8s forwards;
+}
+
+@keyframes hochschweben {
+    from {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-3.75rem) scale(1.3);
+        opacity: 0;
+    }
+}
+
+#player.wackeln {
+    animation: wackeln 0.35s;
+}
+
+@keyframes wackeln {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-0.5rem);
+    }
+    40% {
+        transform: translateX(0.5rem);
+    }
+    60% {
+        transform: translateX(-0.3125rem);
+    }
+    80% {
+        transform: translateX(0.3125rem);
+    }
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 4.375rem 1.125rem 1.25rem;
+    background-color: rgba(10, 17, 40, 0.6);
+}
+
+.overlay.sichtbar {
+    display: flex;
+}
+
+.fenster {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    padding: 1.375rem 1.125rem;
+    border: 0.25rem solid #f5c04a;
+    background-color: #fff4e0;
+    color: #6b3a17;
+    text-align: center;
+    box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.5);
+    animation: aufpoppen 0.45s cubic-bezier(0.2, 1.6, 0.5, 1);
+}
+
+@keyframes aufpoppen {
+    from {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+h1, h2 {
+    margin: 0.375rem 0;
+    font-family: "Mountains of Christmas", cursive;
+    color: #c0392b;
+    line-height: 1.05;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+h2 {
+    font-size: 2.375rem;
+}
+
+.untertitel {
+    margin: 0.25rem 0 0.875rem;
+    font-size: 1.125rem;
+}
+
+.erklaerung {
+    padding: 0.625rem;
+    background-color: #f6e2c2;
+    font-size: 0.9375rem;
+}
+
+.erklaerung p {
+    margin: 0.25rem 0;
+}
+
+.bonus-info {
+    margin: 0.25rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+}
+
+.bonus-info .icon-stern,
+.bonus-info .icon-handschuh {
+    width: 2rem;
+    height: 2rem;
+}
+
+.reihe-gut,
+.reihe-schlecht {
+    display: flex;
+    justify-content: center;
+    gap: 0.375rem;
+    margin: 0.375rem 0 0.625rem;
+}
+
+.reihe-gut div,
+.reihe-schlecht div {
+    width: 2.375rem;
+    height: 2.375rem;
+}
+
+.lebkuchen-gross,
+.lebkuchen-huepfen {
+    width: 6.25rem;
+    height: 6.25rem;
+    margin: 0 auto;
+    background-image: url("img/lebkuchen.svg");
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+#end-text {
+    font-size: 1.1875rem;
+    margin: 0.375rem 0 0.625rem;
+}
+
+.end-punkte {
+    font-size: 1.125rem;
+}
+
+.button {
+    min-width: 13.75rem;
+    min-height: 3.625rem;
+    margin-top: 0.875rem;
+    padding: 0.75rem 1.5rem;
+    border: 0.1875rem solid #7d1f16;
+    background-color: #c0392b;
+    color: #fff;
+    font-family: "Fredoka", Arial, sans-serif;
+    font-size: 1.375rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+

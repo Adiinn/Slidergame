@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lebkuchen-Backstube</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+    <div id="game" ontouchmove="spielerBewegen(event.touches[0].clientX)" onmousemove="spielerBewegen(event.clientX)">
+        <div id="schnee"></div>
+        <div id="header">
+            <div id="punkte"><div class="header-icon"></div><div id="punkte-wert">0</div></div>
+            <button id="musik-button" onclick="musikUmschalten()"></button>
+            <div id="leben">
+                <div class="kugel" id="kugel1"></div>
+                <div class="kugel" id="kugel2"></div>
+                <div class="kugel" id="kugel3"></div>
+            </div>
+        </div>
+
+        <ul id="checkliste">
+            <li id="check-mehl">
+                <div class="icon-mehl"></div>Mehl
+                <div class="anzahl" id="anzahl-mehl">0/3</div>
+                <div class="hakerl"></div>
+            </li>
+            <li id="check-zucker">
+                <div class="icon-zucker"></div>Zucker
+                <div class="anzahl" id="anzahl-zucker">0/2</div>
+                <div class="hakerl"></div>
+            </li>
+            <li id="check-ei">
+                <div class="icon-ei"></div>Eier
+                <div class="anzahl" id="anzahl-ei">0/2</div>
+                <div class="hakerl"></div>
+            </li>
+            <li id="check-honig">
+                <div class="icon-honig"></div>Honig
+                <div class="anzahl" id="anzahl-honig">0/2</div>
+                <div class="hakerl"></div>
+            </li>
+            <li id="check-zimt">
+                <div class="icon-zimt"></div>Zimt
+                <div class="anzahl" id="anzahl-zimt">0/1</div>
+                <div class="hakerl"></div>
+            </li>
+        </ul>
+
+        <div id="player"></div>
+
+        <div id="start-screen" class="overlay">
+            <div class="fenster">
+                <div class="lebkuchen-huepfen"></div>
+                <h1>Lass uns einen Lebkuchen backen!</h1>
+                <p class="untertitel">Sammle alle richtigen Zutaten für deinen Lebkuchen</p>
+
+                <div class="erklaerung">
+                    <p>Zieh die Schüssel mit dem Finger hin und her.</p>
+                    <div class="reihe-gut">
+                        <div class="icon-mehl"></div>
+                        <div class="icon-zucker"></div>
+                        <div class="icon-ei"></div>
+                        <div class="icon-honig"></div>
+                        <div class="icon-zimt"></div>
+                    </div>
+                    <div class="bonus-info"><div class="icon-stern"></div><div>Goldener Zimtstern = <b>+5 Punkte!</b></div></div>
+                    <div class="bonus-info"><div class="icon-handschuh"></div><div>Ofenhandschuh = <b>1× Schutz!</b></div></div>
+                    <p>Achtung! Das hier gehört <b>nicht</b> in den Teig – es kostet ein Leben:</p>
+                    <div class="reihe-schlecht">
+                        <div class="icon-kohle"></div>
+                        <div class="icon-fisch"></div>
+                        <div class="icon-socke"></div>
+                        <div class="icon-gurke"></div>
+                    </div>
+                </div>
+
+                <button id="start-button" class="button" onclick="spielStarten()">Backen starten</button>
+            </div>
+        </div>
+
+        <div id="end-screen" class="overlay">
+            <div class="fenster">
+                <div id="end-bild" class="lebkuchen-gross"></div>
+                <h2 id="end-titel"></h2>
+                <p id="end-text"></p>
+                <p class="end-punkte">Punkte: <b id="end-punkte">0</b></p>
+                <button id="neustart-button" class="button" onclick="spielStarten()">Nochmal backen</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
