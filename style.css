@@ -16,9 +16,10 @@ body {
     height: 100dvh;
     overflow: hidden;
     touch-action: none;
-    background-image: url("img/huegel.svg"), linear-gradient(to bottom, #13234a 0%, #2c4680 50%, #6f8fc4 100%);
-    background-position: bottom;
-    background-size: 100% 8.75rem, auto;
+    background-color: #0b0f2e;
+    background-image: url("img/hintergrund.svg");
+    background-position: center bottom;
+    background-size: cover;
     background-repeat: no-repeat;
 }
 
