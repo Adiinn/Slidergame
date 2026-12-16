@@ -303,6 +303,6 @@ for (let i = 0; i < 40; i++) {
     flocke.classList.add("flocke");
     flocke.style.left = Math.random() * 100 + "%";
     flocke.style.animationDuration = 6 + Math.random() * 8 + "s";
-    flocke.style.animationDelay = Math.random() * 14 + "s";
+    flocke.style.animationDelay = -Math.random() * 14 + "s";
     document.getElementById("schnee").appendChild(flocke);
 }
